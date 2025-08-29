@@ -1,0 +1,269 @@
+{% schema %}
+{
+  "name": "Science Box",
+  "tag": "section",
+   "limit": 2,
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Layout Settings"
+    },
+    {
+      "type": "range",
+      "id": "section_width",
+      "label": "Section Width (%)",
+      "min": 50,
+      "max": 100,
+      "step": 5,
+      "default": 90
+    },
+    {
+      "type": "color",
+      "id": "section_bg",
+      "label": "Section Background Color",
+      "default": "#f5f5f5"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "label": "Padding Top (Desktop) px",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "label": "Padding Bottom (Desktop) px",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding Top (Mobile) px",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding Bottom (Mobile) px",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Image Settings"
+    },
+    {
+      "type": "image_picker",
+      "id": "science_image",
+      "label": "Select Image"
+    },
+    {
+      "type": "range",
+      "id": "image_height_desktop",
+      "label": "Image Height (Desktop) px",
+     "min": 200,
+  "max": 800,
+  "step": 20,
+  "default": 600
+    },
+    {
+      "type": "range",
+      "id": "image_height_mobile",
+      "label": "Image Height (Mobile) px",
+      "min": 100,
+      "max": 400,
+      "step": 10,
+      "default": 250
+    },
+    {
+      "type": "range",
+      "id": "image_radius",
+      "label": "Image Border Radius (px)",
+      "min": 0,
+      "max": 50,
+      "step": 5,
+      "default": 10
+    },
+    {
+      "type": "header",
+      "content": "Box 1 Settings"
+    },
+    {
+      "type": "text",
+      "id": "box1_heading",
+      "label": "Heading",
+      "default": "Scientific Innovation"
+    },
+    {
+      "type": "richtext",
+      "id": "box1_text",
+      "label": "Rich Text",
+      "default": "<p>Our research drives innovation for a better future.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Box 2 Settings"
+    },
+    {
+      "type": "text",
+      "id": "box2_heading",
+      "label": "Heading",
+      "default": "Cutting-Edge Research"
+    },
+    {
+      "type": "richtext",
+      "id": "box2_text",
+      "label": "Rich Text",
+      "default": "<p>We push the boundaries of technology with rigorous studies.</p>"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Science Box",
+      "category": "Custom Sections"
+    }
+  ]
+}
+{% endschema %}
+
+<div class="liquifyplus-science-box" 
+     style="background: {{ section.settings.section_bg }}; 
+            max-width: {{ section.settings.section_width }}%;
+            padding-top: {{ section.settings.padding_top_desktop }}px; 
+            padding-bottom: {{ section.settings.padding_bottom_desktop }}px;">
+  <div class="liquifyplus-science-box__container">
+    
+    <!-- Image Container -->
+    <div class="liquifyplus-science-box__image">
+      {% if section.settings.science_image != blank %}
+        <img 
+          src="{{ section.settings.science_image | img_url: '800x' }}" 
+          alt="Science Image"
+          style="height: {{ section.settings.image_height_desktop }}px; border-radius: {{ section.settings.image_radius }}px;"
+          class="science-image"
+        >
+      {% else %}
+        <div class="liquifyplus-placeholder">Upload an Image</div>
+      {% endif %}
+    </div>
+
+    <!-- Content Box Container -->
+    <div class="liquifyplus-science-box__content">
+      <div class="liquifyplus-science-box__box">
+        <h3>{{ section.settings.box1_heading }}</h3>
+        <div>{{ section.settings.box1_text }}</div>
+      </div>
+      <div class="liquifyplus-science-box__box">
+        <h3>{{ section.settings.box2_heading }}</h3>
+        <div>{{ section.settings.box2_text }}</div>
+      </div>
+    </div>
+    
+  </div>
+</div>
+
+<style>
+  .liquifyplus-science-box {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .liquifyplus-science-box__container {
+    display: flex;
+    flex-wrap: wrap;
+    {% comment %} gap: 20px; {% endcomment %}
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .liquifyplus-science-box__image {
+    flex: 1;
+    min-width: 40%;
+  }
+
+  .liquifyplus-science-box__image img {
+    width: 100%;
+    object-fit: cover;
+  }
+
+  .liquifyplus-science-box__content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+  }
+
+  .liquifyplus-science-box__box {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    text-align: center;
+  }
+
+  .liquifyplus-science-box__box h3 {
+    color: #842B63;
+    border: 1px solid #552A45;
+    padding: 5px 12px;
+    border-radius: 6px;
+    width: fit-content;
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.liquifyplus-science-box__box p{
+  color: #555;
+  font-weight: 400;
+  font-size: 16px;
+}
+
+.liquifyplus-science-box{
+  border-radius:9px;
+}
+
+  @media (max-width: 768px) {
+
+    .liquifyplus-science-box__container {
+      gap: 0px;
+  }
+
+    .liquifyplus-science-box {
+      padding-top: {{ section.settings.padding_top_mobile }}px!important;
+      padding-bottom: {{ section.settings.padding_bottom_mobile }}px!important;
+      max-width:100%!important;
+    }
+
+    .liquifyplus-science-box__container {
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+
+    .liquifyplus-science-box__image {
+      padding: 0 8px;
+      width: 100%;
+    }
+
+    .liquifyplus-science-box__image img {
+      height: {{ section.settings.image_height_mobile }}px!important;
+    }
+  }
+</style>

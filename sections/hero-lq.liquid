@@ -1,0 +1,769 @@
+{{ 'section-image-banner.css' | asset_url | stylesheet_tag }}
+{{ 'component-slider.css' | asset_url | stylesheet_tag }}
+{{ 'component-slideshow.css' | asset_url | stylesheet_tag }}
+{%- if section.settings.slide_height == 'adapt_image' and section.blocks.first.settings.image != blank -%}
+  {%- style -%}
+    @media screen and (max-width: 749px) {
+      #Slider-{{ section.id }}::before,
+      #Slider-{{ section.id }} .media::before,
+      #Slider-{{ section.id }}:not(.banner--mobile-bottom) .banner__content::before {
+        padding-bottom: {{ 1 | divided_by: section.blocks.first.settings.image_mob.aspect_ratio | times: 100 }}%;
+        content: '';
+        display: block;
+      }
+    }
+
+    @media screen and (min-width: 750px) {
+      #Slider-{{ section.id }}::before,
+      #Slider-{{ section.id }} .media::before {
+        padding-bottom: {{ 1 | divided_by: section.blocks.first.settings.image.aspect_ratio | times: 100 }}%;
+        content: '';
+        display: block;
+      }
+    }
+  {%- endstyle -%}
+{%- endif -%}
+{% if section.settings.layout == 'grid' %}
+  <style>
+      .slideshow-{{ section.id }} {
+        border-radius: {{section.settings.banner_border}}px;
+    }
+  </style>
+{% endif %}
+
+<style>
+    .lumin-slide {
+       z-index:2;
+       margin-top: 5px;
+       max-width: 240px;
+       left: calc(50% - 120px);
+      {% if section.settings.hide_navigation %} display:none !important;{% endif %}
+           }
+  @media screen and (max-width: 749px){
+    .lumin-slide {
+       max-width: 100%;
+       left: 0;
+           }
+  }
+   .lumin-slide .slider-button {
+       height:40px;
+           }
+</style>
+
+<slideshow-component
+  class="slider-mobile-gutter{% if section.settings.layout == 'grid' %} page-width{% endif %}{% if section.settings.show_text_below %} mobile-text-below{% endif %}"
+  role="region"
+  aria-roledescription="{{ 'sections.slideshow.carousel' | t }}"
+  aria-label="{{ section.settings.accessibility_info | escape }}"
+>
+  {%- if section.settings.auto_rotate and section.blocks.size > 1 -%}
+    <div class="slideshow__controls slideshow__controls--top lumin-slide slider-buttons no-js-hidden{% if section.settings.show_text_below %} slideshow__controls--border-radius-mobile{% endif %}">
+      <button
+        type="button"
+        class="slider-button slider-button--prev"
+        name="previous"
+        aria-label="{{ 'sections.slideshow.previous_slideshow' | t }}"
+        aria-controls="Slider-{{ section.id }}"
+      >
+        {% render 'icon-arro' %}
+      </button>
+      <div class="slider-counter slider-counter--{{ section.settings.slider_visual }}{% if section.settings.slider_visual == 'counter' or section.settings.slider_visual == 'numbers' %} caption{% endif %}">
+        {%- if section.settings.slider_visual == 'counter' -%}
+          <span class="slider-counter--current">1</span>
+          <span aria-hidden="true"> / </span>
+          <span class="visually-hidden">{{ 'general.slider.of' | t }}</span>
+          <span class="slider-counter--total">{{ section.blocks.size }}</span>
+        {%- else -%}
+          <div class="slideshow__control-wrapper">
+            {%- for block in section.blocks -%}
+              <button
+                class="slider-counter__link slider-counter__link--{{ section.settings.slider_visual }} link"
+                aria-label="{{ 'sections.slideshow.load_slide' | t }} {{ forloop.index }} {{ 'general.slider.of' | t }} {{ forloop.length }}"
+                aria-controls="Slider-{{ section.id }}"
+              >
+                {%- if section.settings.slider_visual == 'numbers' -%}
+                  {{ forloop.index -}}
+                {%- else -%}
+                  <span class="dot"></span>
+                {%- endif -%}
+              </button>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+      <button
+        type="button"
+        class="slider-button slider-button--next"
+        name="next"
+        aria-label="{{ 'sections.slideshow.next_slideshow' | t }}"
+        aria-controls="Slider-{{ section.id }}"
+      >
+        {% render 'icon-arro' %}
+      </button>
+
+      {%- if section.settings.auto_rotate -%}
+        <button
+          type="button"
+          class="slideshow__autoplay slider-button no-js-hidden{% if section.settings.auto_rotate == false %} slideshow__autoplay--paused{% endif %}"
+          aria-label="{{ 'sections.slideshow.pause_slideshow' | t }}"
+        >
+          {%- render 'icon-pause' -%}
+          {%- render 'icon-play' -%}
+        </button>
+      {%- endif -%}
+    </div>
+    <noscript>
+      <div class="slider-buttons">
+        <div class="slider-counter">
+          {%- for block in section.blocks -%}
+            <a
+              href="#Slide-{{ section.id }}-{{ forloop.index }}"
+              class="slider-counter__link link"
+              aria-label="{{ 'sections.slideshow.load_slide' | t }} {{ forloop.index }} {{ 'general.slider.of' | t }} {{ forloop.length }}"
+            >
+              {{ forloop.index }}
+            </a>
+          {%- endfor -%}
+        </div>
+      </div>
+    </noscript>
+  {%- endif -%}
+
+  <div
+    class="slidshow-{{ section.id }} slideshow banner banner--{{ section.settings.slide_height }} grid grid--1-col slider slider--everywhere{% if section.settings.show_text_below %} banner--mobile-bottom{% endif %}{% if section.blocks.first.settings.image == blank %} slideshow--placeholder{% endif %}"
+    id="Slider-{{ section.id }}"
+    aria-live="polite"
+    aria-atomic="true"
+    data-autoplay="{{ section.settings.auto_rotate }}"
+    data-speed="{{ section.settings.change_slides_speed }}"
+    {% if section.settings.layout == 'grid' %}
+      style="border-radius:{{section.settings.banner_border}}px;"
+    {% endif %}
+  >
+    {%- for block in section.blocks -%}
+      <style>
+        #Slide-{{ section.id }}-{{ forloop.index }} .banner__media::after {
+          opacity: {{ block.settings.image_overlay_opacity | divided_by: 100.0 }};
+        }
+      </style>
+      <div
+        class="slideshow__slide grid__item grid--1-col slider__slide"
+        id="Slide-{{ section.id }}-{{ forloop.index }}"
+        {% if block.settings['link-2'] %}
+          onclick="location.href='{{ block.settings.link-2  }}';" style="cursor: pointer;"
+        {% endif %}
+        {{ block.shopify_attributes }}
+        role="group"
+        aria-roledescription="{{ 'sections.slideshow.slide' | t }}"
+        aria-label="{{ forloop.index }} {{ 'general.slider.of' | t }} {{ forloop.length }}"
+        tabindex="-1"
+      >
+        <div class="small-hide">
+          <div class="slideshow__media banner__media media{% if block.settings.image == blank %} placeholder{% endif %}">
+            {%- if block.settings.image -%}
+              {%- assign height = block.settings.image.width | divided_by: block.settings.image.aspect_ratio | round -%}
+              {%
+                    render 'responsive-image' with
+                    image: block.settings.image,
+                    image_class: "image",
+                    wrapper_class: "image-wrapper"
+                  %}
+                {%- else -%}
+               {% render 'lumin-placeholder' %}
+                  
+                {%- endif -%}
+            {% comment %}
+                
+              {{
+                block.settings.image
+                | image_url: width: 3840
+                | image_tag:
+                  loading: 'lazy',
+                  height: height,
+                  sizes: '100vw',
+                  widths: '375, 550, 750, 1100, 1500, 1780, 2000, 3000, 3840'
+              }}
+            {%- else -%}
+              {{ 'lifestyle-2' | placeholder_svg_tag: 'placeholder-svg' }}
+            {%- endif -%}
+              {% endcomment %}
+            
+          </div>
+        </div>
+        <div class="large-up-hide">
+          <div class="slideshow__media banner__media media{% if block.settings.image_mob == blank %} placeholder{% endif %}">
+            {%- if block.settings.image_mob -%}
+              {%- assign height = block.settings.image_mob.width
+                | divided_by: block.settings.image_mob.aspect_ratio
+                | round
+              -%}
+              {{
+                block.settings.image_mob
+                | image_url: width: 3840
+                | image_tag:
+                  loading: 'lazy',
+                  height: height,
+                  sizes: '100vw',
+                  widths: '375, 550, 750, 1100, 1500, 1780, 2000, 3000, 3840'
+              }}
+            {%- else -%}
+              {% render 'lumin-placeholder' %}
+            {%- endif -%}
+          </div>
+        </div>
+        <div class="slideshow__text-wrapper banner--content-align-mobile-bottom banner__content banner__content--{{ block.settings.mobile_box_align }} banner__content--{{ block.settings.box_align }} page-width{% if block.settings.show_text_box == false %} banner--desktop-transparent{% endif %}">
+          <div class="slideshow__text banner__box banner__box-{{block.id}}  content-container content-container--full-width-mobile color-{{ block.settings.color_scheme }} gradient slideshow__text--{{ block.settings.text_alignment }} slideshow__text-mobile--{{ block.settings.text_alignment_mobile }}">
+            {%- if block.settings.caption != blank -%}
+              <p
+                class="inline-richtext h2"
+                style="font-size:{{ block.settings.block_cap_size }}px;color:{{ block.settings.cap_color }};margin: 0"
+              >
+
+                <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 26 26" fill="none" class="lq-badge-hero">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M1.99414 3.7762V11.1032C1.99414 15.1108 5.3953 19.0328 9.4358 19.6996C10.3481 19.5487 11.2482 19.2265 12.1133 18.7415L12.153 18.6721C11.6363 18.4124 11.0548 18.2315 10.6199 17.8007C10.2575 17.9515 9.88964 18.0696 9.52301 18.1518H9.34824C7.8511 17.8171 6.36212 16.8799 5.26288 15.5806C4.1246 14.2342 3.4977 12.644 3.4977 11.1032V5.32131C3.4977 5.13155 3.63042 4.96806 3.81596 4.92881L9.35315 3.76191C9.40788 3.75039 9.46402 3.75039 9.5185 3.76191L15.0554 4.92881C15.2412 4.96806 15.3742 5.13155 15.3742 5.32131V7.12403C15.9042 7.20668 16.3729 7.45437 16.8773 7.60463V3.7762L9.4358 2.20789L1.99414 3.7762ZM21.4718 19.8215C21.1567 20.5232 20.7853 21.2775 19.845 21.4509L21.0011 23.4538L21.6376 22.1922C21.7098 22.0498 21.8591 21.9636 22.0181 21.9726L23.4291 22.0517L21.7799 19.1955C21.6658 19.3905 21.5705 19.6019 21.4718 19.8215ZM14.3557 21.3452C14.476 21.3948 14.5948 21.4288 14.712 21.4509L13.5557 23.4538L12.9192 22.1922C12.847 22.0498 12.6977 21.9636 12.5389 21.9726L11.1279 22.0517L12.7763 19.1959C13.2179 19.9462 13.3848 20.9424 14.3557 21.3452ZM17.2782 10.7281C19.2418 10.7281 20.8393 12.3258 20.8393 14.2892C20.8393 16.2529 19.2418 17.8503 17.2782 17.8503C15.315 17.8503 13.7171 16.2529 13.7171 14.2892C13.7171 12.3258 15.315 10.7281 17.2782 10.7281ZM16.6226 15.0336L18.9623 12.6941C19.1185 12.5377 19.3726 12.5377 19.5291 12.6941C19.686 12.8508 19.686 13.1047 19.5291 13.2614L16.9063 15.8841C16.7495 16.0409 16.4962 16.0407 16.3389 15.8841L15.0277 14.5727C14.8708 14.4163 14.8708 14.1624 15.0277 14.0057C15.1841 13.8493 15.4383 13.8493 15.5947 14.0057L16.6226 15.0336ZM13.1507 10.2257C13.1742 10.2069 13.1958 10.1853 13.2149 10.1616C13.8709 9.3397 13.9355 8.27534 14.6629 7.97437C15.3912 7.67305 16.1655 8.37378 17.2331 8.49723C17.2631 8.50073 17.2937 8.50073 17.3237 8.49723C18.3788 8.37543 19.1691 7.6739 19.8941 7.97437C20.6207 8.27554 20.684 9.33774 21.3419 10.1616C21.361 10.1853 21.3826 10.207 21.406 10.2257C22.2281 10.8813 23.2922 10.9469 23.5933 11.6735C23.8935 12.3982 23.1927 13.1847 23.0707 14.2437C23.0672 14.274 23.0672 14.3045 23.0707 14.3348C23.192 15.3888 23.894 16.1794 23.5933 16.9049C23.2914 17.633 22.2216 17.6985 21.406 18.3525C21.3825 18.3716 21.3609 18.3929 21.3419 18.4171C20.6806 19.2532 20.619 20.3041 19.8941 20.6044C19.1696 20.9045 18.3818 20.2036 17.3237 20.0811C17.2937 20.0776 17.2631 20.0776 17.2331 20.0811C16.1798 20.203 15.3869 20.9045 14.6629 20.6044C13.9393 20.3044 13.8786 19.2559 13.2149 18.4171C13.1958 18.393 13.1742 18.3716 13.1507 18.3525C12.3388 17.7008 11.2653 17.6332 10.9635 16.9049C10.6631 16.1802 11.365 15.3923 11.4863 14.3348C11.4898 14.3045 11.4898 14.2739 11.4863 14.2437C11.3651 13.1902 10.6627 12.3993 10.9635 11.6735C11.2641 10.948 12.3207 10.8864 13.1507 10.2257ZM12.9151 14.2892C12.9151 11.8835 14.8729 9.9262 17.2782 9.9262C19.6839 9.9262 21.6412 11.8835 21.6412 14.2892C21.6412 16.6949 19.6839 18.6522 17.2782 18.6522C14.8729 18.6522 12.9151 16.6949 12.9151 14.2892ZM4.29957 5.64639L9.4358 4.56404L14.5723 5.64639V7.15952C13.7171 7.39162 13.3818 8.09646 13.0852 8.75695C12.9438 9.0717 12.8099 9.37002 12.6154 9.62628C12.3559 9.82311 12.0442 9.96284 11.7423 10.0982C11.1702 10.3551 10.521 10.6462 10.2226 11.3666C9.92412 12.0876 10.1778 12.7542 10.4012 13.3427C10.524 13.6651 10.6403 13.9705 10.684 14.2892C10.6398 14.6117 10.5179 14.9312 10.4007 15.2403C10.1877 15.7995 9.94808 16.43 10.1846 17.1116C9.93615 17.2093 9.6855 17.2889 9.43585 17.3491C6.64275 16.6776 4.29957 13.8387 4.29957 11.1032V5.64639Z" fill="white"/>
+                  </svg>
+
+                {{ block.settings.caption | replace: '[', '<span class="lumin-text__fancy1">' | replace: ']', '</span>' | replace: '((', '<span class="lumin-text__fancy2">' | replace: '))', '</span>' }}
+              </p>
+            {%- endif -%}
+            {%- if block.settings.heading != blank -%}
+              <style>
+                .lm-slide-head-{{block.id}} {
+                    font-size:{{ block.settings.block_head_size-2 }}px !important;
+                    line-height:{{ block.settings.block_head_line }};
+                    margin-bottom:10px;
+                }
+                  @media screen and (max-width: 600px){
+                    .lm-slide-head-{{block.id}} {
+                    font-size:{{ block.settings.block_head_size-mobile }}px !important;
+                }
+                  }
+                          @media only screen and (max-width: 749px) {
+                   .banner__content--flex-start>.banner__box-{{block.id}} {
+                    margin: {{block.settings.mobile_text_spacing}}px 0;
+                  }
+                          }
+              </style>
+              <h2 class="banner__heading inline-richtext lm-slide-head-{{block.id}} {{ block.settings.block_head_size }}">
+                {{ block.settings.heading | replace: '[', '<span class="lumin-text__fancy1">' | replace: ']', '</span>' | replace: '((', '<span class="lumin-text__fancy2">' | replace: '))', '</span>' }}
+              </h2>
+            {%- endif -%}
+            {%- if block.settings.subheading != blank -%}
+              <div class="banner__text" {{ block.shopify_attributes }}>
+                <span>{{ block.settings.subheading | replace: '[', '<span class="lumin-text__fancy1">' | replace: ']', '</span>' | replace: '((', '<span class="lumin-text__fancy2">' | replace: '))', '</span>' }}</span>
+              </div>
+            {%- endif -%}
+            {%- if block.settings.button_label != blank -%}
+              <div class="banner__buttons">
+                <a
+                  {% if block.settings.link %}
+                    href="{{ block.settings.link }}"
+                  {% else %}
+                    role="link" aria-disabled="true"
+                  {% endif %}
+                  class="button {% if block.settings.button_style_secondary %}button--secondary{% else %}button--primary{% endif %}"
+                >
+                  {{- block.settings.button_label | escape -}}
+                  <svg xmlns="http://www.w3.org/2000/svg" style="width:16px; height:14px; margin-left: 13px;
+}" viewBox="0 0 16 14" fill="none" class="hero-lq-btn">
+                    <path d="M0.15625 7.16187H14.298M14.298 7.16187L8.64131 13.1957M14.298 7.16187L8.64131 1.12805" stroke="white" stroke-width="1.74052"/>
+                    </svg> </a>
+              </div>
+            {%- endif -%}
+            <div class="lq-usps-hero">
+              <img src="https://cdn.shopify.com/s/files/1/0520/3718/9829/files/Usps_banner_hero_lq.svg?v=1741065100" alt="usps" width="100" height="auto">
+            </div>
+          </div>
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+
+  {%- if section.blocks.size > 1 and section.settings.auto_rotate == false -%}
+    <div class="slideshow__controls slider-buttons lumin-slide no-js-hidden{% if section.settings.show_text_below %} slideshow__controls--border-radius-mobile{% endif %}">
+      <button
+        type="button"
+        class="slider-button slider-button--prev"
+        name="previous"
+        aria-label="{{ 'sections.slideshow.previous_slideshow' | t }}"
+        aria-controls="Slider-{{ section.id }}"
+      >
+        {% render 'icon-arro' %}
+      </button>
+      <div class="slider-counter slider-counter--{{ section.settings.slider_visual }}{% if section.settings.slider_visual == 'counter' or section.settings.slider_visual == 'numbers' %} caption{% endif %}">
+        {%- if section.settings.slider_visual == 'counter' -%}
+          <span class="slider-counter--current">1</span>
+          <span aria-hidden="true"> / </span>
+          <span class="visually-hidden">{{ 'general.slider.of' | t }}</span>
+          <span class="slider-counter--total">{{ section.blocks.size }}</span>
+        {%- else -%}
+          <div class="slideshow__control-wrapper">
+            {%- for block in section.blocks -%}
+              <button
+                class="slider-counter__link slider-counter__link--{{ section.settings.slider_visual }} link"
+                aria-label="{{ 'sections.slideshow.load_slide' | t }} {{ forloop.index }} {{ 'general.slider.of' | t }} {{ forloop.length }}"
+                aria-controls="Slider-{{ section.id }}"
+              >
+                {%- if section.settings.slider_visual == 'numbers' -%}
+                  {{ forloop.index -}}
+                {%- else -%}
+                  <span class="dot"></span>
+                {%- endif -%}
+              </button>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+      <button
+        type="button"
+        class="slider-button slider-button--next"
+        name="next"
+        aria-label="{{ 'sections.slideshow.next_slideshow' | t }}"
+        aria-controls="Slider-{{ section.id }}"
+      >
+        {% render 'icon-arro' %}
+      </button>
+
+      {%- if section.settings.auto_rotate -%}
+        <button
+          type="button"
+          class="slideshow__autoplay slider-button no-js-hidden{% if section.settings.auto_rotate == false %} slideshow__autoplay--paused{% endif %}"
+          aria-label="{{ 'sections.slideshow.pause_slideshow' | t }}"
+        >
+          {%- render 'icon-pause' -%}
+          {%- render 'icon-play' -%}
+        </button>
+      {%- endif -%}
+    </div>
+    <noscript>
+      <div class="slider-buttons">
+        <div class="slider-counter">
+          {%- for block in section.blocks -%}
+            <a
+              href="#Slide-{{ section.id }}-{{ forloop.index }}"
+              class="slider-counter__link link"
+              aria-label="{{ 'sections.slideshow.load_slide' | t }} {{ forloop.index }} {{ 'general.slider.of' | t }} {{ forloop.length }}"
+            >
+              {{ forloop.index }}
+            </a>
+          {%- endfor -%}
+        </div>
+      </div>
+    </noscript>
+  {%- endif -%}
+</slideshow-component>
+
+{%- if request.design_mode -%}
+  <script src="{{ 'theme-editor.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Hustlery Hero",
+  "tag": "section",
+  "class": "section",
+   "disabled_on": {
+  "groups": ["header", "footer", "custom.popup"]
+   },
+  "settings": [
+    {
+      "type": "select",
+      "id": "layout",
+      "options": [
+        {
+          "value": "full_bleed",
+          "label": "t:sections.slideshow.settings.layout.options__1.label"
+        },
+        {
+          "value": "grid",
+          "label": "t:sections.slideshow.settings.layout.options__2.label"
+        }
+      ],
+      "default": "full_bleed",
+      "label": "t:sections.slideshow.settings.layout.label"
+    },
+    {
+          "type": "range",
+          "id": "banner_border",
+          "min": 0,
+          "max": 100,
+          "step": 2,
+          "unit": "px",
+          "label": "Corner Radius",
+          "default": 0,
+          "info": "Work only on grid view"
+        },
+    {
+      "type": "select",
+      "id": "slide_height",
+      "options": [
+        {
+          "value": "adapt_image",
+          "label": "t:sections.slideshow.settings.slide_height.options__1.label"
+        },
+        {
+          "value": "small",
+          "label": "t:sections.slideshow.settings.slide_height.options__2.label"
+        },
+        {
+          "value": "medium",
+          "label": "t:sections.slideshow.settings.slide_height.options__3.label"
+        },
+        {
+          "value": "large",
+          "label": "t:sections.slideshow.settings.slide_height.options__4.label"
+        }
+      ],
+      "default": "medium",
+      "label": "t:sections.slideshow.settings.slide_height.label"
+    },
+    {
+      "type": "select",
+      "id": "slider_visual",
+      "options": [
+        {
+          "value": "dots",
+          "label": "t:sections.slideshow.settings.slider_visual.options__2.label"
+        },
+        {
+          "value": "counter",
+          "label": "t:sections.slideshow.settings.slider_visual.options__1.label"
+        },
+        {
+          "value": "numbers",
+          "label": "t:sections.slideshow.settings.slider_visual.options__3.label"
+        },
+         {
+          "value": "none",
+          "label": "none"
+        }
+      ],
+      "default": "dots",
+      "label": "t:sections.slideshow.settings.slider_visual.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "auto_rotate",
+      "label": "t:sections.slideshow.settings.auto_rotate.label",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_navigation",
+      "label": "Hide slider buttons",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "change_slides_speed",
+      "min": 3,
+      "max": 9,
+      "step": 2,
+      "unit": "s",
+      "label": "t:sections.slideshow.settings.change_slides_speed.label",
+      "default": 5
+    },
+    {
+      "type": "header",
+      "content": "t:sections.slideshow.settings.mobile.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_text_below",
+      "label": "t:sections.slideshow.settings.show_text_below.label",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:sections.slideshow.settings.accessibility.content"
+    },
+    {
+      "type": "text",
+      "id": "accessibility_info",
+      "label": "t:sections.slideshow.settings.accessibility.label",
+      "info": "t:sections.slideshow.settings.accessibility.info",
+      "default": "Slideshow about our brand"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "t:sections.slideshow.blocks.slide.name",
+      "limit": 5,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:sections.slideshow.blocks.slide.settings.image.label"
+        },
+         {
+          "type": "image_picker",
+          "id": "image_mob",
+          "label": "Mobile Image"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "caption",
+          "default": "Company",
+          "label": "Sub Heading"
+        },
+        {
+            "type":      "range",
+            "id":        "block_cap_size",
+            "min":       10,
+            "max":        100,
+            "step":       1,
+            "unit":       "px",
+            "label":     "Sub Heading size",
+            "default":   20
+        },
+        {
+            "type": "color",
+            "id": "cap_color",
+            "label": "Caption Color",
+            "default": "#222222"
+          },
+        {
+          "type": "textarea",
+          "id": "heading",
+          "default": "Image slide",
+          "label": "t:sections.slideshow.blocks.slide.settings.heading.label"
+        },
+        {
+            "type":      "range",
+            "id":        "block_head_size-2",
+            "min":       10,
+            "max":        100,
+            "step":       1,
+            "unit":       "px",
+            "label":     "Heading size",
+            "default":   20
+        },
+         {
+            "type":      "range",
+            "id":        "block_head_size-mobile",
+            "min":       10,
+            "max":        100,
+            "step":       1,
+            "unit":       "px",
+            "label":     "Heading size Mobile",
+            "default":   20
+        },
+        {
+            "type":      "range",
+            "id":        "block_head_line",
+            "min":       0.5,
+            "max":        2,
+            "step":       0.1,
+            "unit":       "px",
+            "label":     "Heading Line Height",
+            "default":   1.4
+        },
+        {
+          "type": "select",
+          "id": "heading_size",
+          "options": [
+            {
+              "value": "h2",
+              "label": "t:sections.all.heading_size.options__1.label"
+            },
+            {
+              "value": "h1",
+              "label": "t:sections.all.heading_size.options__2.label"
+            },
+            {
+              "value": "h0",
+              "label": "t:sections.all.heading_size.options__3.label"
+            }
+          ],
+          "default": "h1",
+          "label": "t:sections.all.heading_size.label"
+        },
+        {
+          "type": "liquid",
+          "id": "subheading",
+          "label": "t:sections.slideshow.blocks.slide.settings.subheading.label"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "default": "Button label",
+          "label": "t:sections.slideshow.blocks.slide.settings.button_label.label",
+          "info": "t:sections.slideshow.blocks.slide.settings.button_label.info"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:sections.slideshow.blocks.slide.settings.link.label"
+        },
+        {
+          "type": "url",
+          "id": "link-2",
+          "label": "Image Link"
+        },
+        {
+          "type": "checkbox",
+          "id": "button_style_secondary",
+          "label": "t:sections.slideshow.blocks.slide.settings.secondary_style.label",
+          "default": false
+        },
+        {
+          "type": "select",
+          "id": "box_align",
+          "options": [
+            {
+              "value": "top-left",
+              "label": "t:sections.slideshow.blocks.slide.settings.box_align.options__1.label"
+            },
+            {
+              "value": "top-center",
+              "label": "t:sections.slideshow.blocks.slide.settings.box_align.options__2.label"
+            },
+            {
+              "value": "top-right",
+              "label": "t:sections.slideshow.blocks.slide.settings.box_align.options__3.label"
+            },
+            {
+              "value": "middle-left",
+              "label": "t:sections.slideshow.blocks.slide.settings.box_align.options__4.label"
+            },
+            {
+              "value": "middle-center",
+              "label": "t:sections.slideshow.blocks.slide.settings.box_align.options__5.label"
+            },
+            {
+              "value": "middle-right",
+              "label": "t:sections.slideshow.blocks.slide.settings.box_align.options__6.label"
+            },
+            {
+              "value": "bottom-left",
+              "label": "t:sections.slideshow.blocks.slide.settings.box_align.options__7.label"
+            },
+            {
+              "value": "bottom-center",
+              "label": "t:sections.slideshow.blocks.slide.settings.box_align.options__8.label"
+            },
+            {
+              "value": "bottom-right",
+              "label": "t:sections.slideshow.blocks.slide.settings.box_align.options__9.label"
+            }
+          ],
+          "default": "middle-center",
+          "label": "t:sections.slideshow.blocks.slide.settings.box_align.label"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_text_box",
+          "label": "t:sections.slideshow.blocks.slide.settings.show_text_box.label",
+          "default": true
+        },
+        {
+          "type": "select",
+          "id": "text_alignment",
+          "options": [
+            {
+              "value": "left",
+              "label": "t:sections.slideshow.blocks.slide.settings.text_alignment.option_1.label"
+            },
+            {
+              "value": "center",
+              "label": "t:sections.slideshow.blocks.slide.settings.text_alignment.option_2.label"
+            },
+            {
+              "value": "right",
+              "label": "t:sections.slideshow.blocks.slide.settings.text_alignment.option_3.label"
+            }
+          ],
+          "default": "center",
+          "label": "t:sections.slideshow.blocks.slide.settings.text_alignment.label"
+        },
+        {
+          "type": "range",
+          "id": "image_overlay_opacity",
+          "min": 0,
+          "max": 100,
+          "step": 10,
+          "unit": "%",
+          "label": "t:sections.slideshow.blocks.slide.settings.image_overlay_opacity.label",
+          "default": 0
+        },
+         {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "background-1"
+    },
+        {
+          "type": "header",
+          "content": "t:sections.slideshow.settings.mobile.content"
+        },
+        {
+          "type": "select",
+          "id": "text_alignment_mobile",
+          "options": [
+            {
+              "value": "left",
+              "label": "t:sections.slideshow.blocks.slide.settings.text_alignment_mobile.options__1.label"
+            },
+            {
+              "value": "center",
+              "label": "t:sections.slideshow.blocks.slide.settings.text_alignment_mobile.options__2.label"
+            },
+            {
+              "value": "right",
+              "label": "t:sections.slideshow.blocks.slide.settings.text_alignment_mobile.options__3.label"
+            }
+          ],
+          "default": "center",
+          "label": "t:sections.slideshow.blocks.slide.settings.text_alignment_mobile.label"
+        },
+           {
+          "type": "select",
+          "id": "mobile_box_align",
+          "options": [
+            {
+              "value": "flex-start",
+              "label": "Top"
+            },
+            {
+              "value": "center",
+              "label": "Middle"
+            },
+            {
+              "value": "flex-end",
+              "label": "Bottom"
+            }
+          ],
+          "default": "center",
+          "label": "Mobile content position"
+        },
+        {
+            "type":      "range",
+            "id":        "mobile_text_spacing",
+            "min":       0,
+            "max":        100,
+            "step":       1,
+            "unit":       "px",
+            "label":     "Mobile Text Box Spacing ",
+            "info":     "Work when text on top",
+            "default":   0
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hustlery Hero",
+      "category": "Lumin Slidshow",
+      "blocks": [
+        {
+          "type": "slide"
+        },
+        {
+          "type": "slide"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

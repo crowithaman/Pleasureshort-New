@@ -1,0 +1,173 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "breadcrumbs_ygjyYf": {
+      "type": "breadcrumbs",
+      "settings": {
+        "color_scheme": "",
+        "title_home": "Home",
+        "padding_top": 12,
+        "padding_bottom": 12,
+        "margin_top": 0,
+        "margin_bottom": 0
+      }
+    },
+    "banner": {
+      "type": "main-collection-banner",
+      "custom_css": [
+        ".collection-hero__image-container {border-radius: 10px;}",
+        ".collection-hero--with-image .collection-hero__description {max-width: 450px;}",
+        ".collection-hero__title + .collection-hero__description {font-size: 2rem; color: #555;}",
+        "@media (max-width: 768px) {.collection-hero--with-image .collection-hero__text-wrapper {padding: 2rem 0 1rem; }}"
+      ],
+      "settings": {
+        "show_collection_description": true,
+        "show_collection_image": true,
+        "color_scheme": "background-1"
+      }
+    },
+    "multicolumn_qJNPPQ": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_8tgEHt": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Group_4519.svg",
+            "title": "Enhances Desire & Sensory Experience",
+            "text": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_hcpidF": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Group_4533.svg",
+            "title": "Designed for Total Comfort & Ease",
+            "text": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_xG9X4L": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Group_4521.svg",
+            "title": "<strong>Boosts Confidence & Connection</strong>",
+            "text": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_aJPFd7": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Group_4523.svg",
+            "title": "Clean, Skin-Loving Formulas",
+            "text": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_MJfwNT": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Frame_21853.svg",
+            "title": "Premium, Body-Safe Materials",
+            "text": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_tReFFR": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Group_4522.svg",
+            "title": "Universally Compatible Designs",
+            "text": "",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_8tgEHt",
+        "column_hcpidF",
+        "column_xG9X4L",
+        "column_aJPFd7",
+        "column_MJfwNT",
+        "column_tReFFR"
+      ],
+      "settings": {
+        "title": "",
+        "heading_size": "h1",
+        "heading_center": "center",
+        "image_width": "half",
+        "image_ratio": "adapt",
+        "columns_desktop": 6,
+        "column_alignment": "center",
+        "background_style": "none",
+        "button_label": "",
+        "button_link": "",
+        "color_scheme": "",
+        "columns_mobile": "2",
+        "swipe_on_mobile": true,
+        "navigation_on_mobile": false,
+        "Heading_size_desk": 15,
+        "Heading_size_mb": 15,
+        "padding_top_mb": 68,
+        "padding_bottom_mb": 56,
+        "padding_top": 24,
+        "padding_bottom": 0
+      }
+    },
+    "product-grid": {
+      "type": "main-collection-product-grid",
+      "custom_css": [
+        ".card.card--card.card--media.color-background-1.gradient {border: 1px solid #e5e5e5; border-radius: 10px;}",
+        ".lm-card-price {font-size: 16px !important;}",
+        ".lm-card-title {overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;}",
+        ".facets__heading--vertical {font-size: 2.4rem; font-weight: 800;}",
+        ".facets__summary {font-size: 2rem; font-weight: 600;}",
+        ".facet-checkbox {font-size: 1.9rem;}",
+        ".facet-filters__label {font-size: 1.9rem; font-weight: 600;}"
+      ],
+      "settings": {
+        "products_per_page": 24,
+        "columns_desktop": 4,
+        "color_scheme": "background-1",
+        "image_ratio": "square",
+        "image_no_crop": false,
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": true,
+        "show_scroll_tags": false,
+        "enable_quick_desc": false,
+        "quick_desc_legth": 80,
+        "quick_desc_size": 12,
+        "enable_quick_add": false,
+        "show_secondary_add": false,
+        "enable_filtering": true,
+        "filter_type": "vertical",
+        "enable_sorting": true,
+        "columns_mobile": "2",
+        "padding_top": 36,
+        "padding_bottom": 64
+      }
+    }
+  },
+  "order": [
+    "breadcrumbs_ygjyYf",
+    "banner",
+    "multicolumn_qJNPPQ",
+    "product-grid"
+  ]
+}

@@ -1,0 +1,333 @@
+{% schema %}
+{
+  "name": "LQ testimonial blocks",
+  "tag": "section",
+  "limit": 2,
+ "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Layout Settings"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Our Features"
+    },
+    {
+      "type": "text",
+      "id": "headline",
+      "label": "Headline",
+      "default": "Why Choose Us?"
+    },
+    {
+      "type": "range",
+      "id": "section_width",
+      "label": "Section Width (Desktop) %",
+      "min": 50,
+      "max": 100,
+      "step": 5,
+      "default": 90
+    },
+    {
+      "type": "color",
+      "id": "section_bg",
+      "label": "Section Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "image_picker",
+      "id": "main_image_lq",
+      "label": "Main Image"
+    },
+    {
+      "type": "range",
+      "id": "image_height_desktop_lq",
+      "label": "Image Height (Desktop) px",
+      "min": 100,
+      "max": 600,
+      "step": 50,
+      "default": 400
+    },
+    {
+      "type": "range",
+      "id": "image_height_mobile_lq",
+      "label": "Image Height (Mobile) px",
+      "min": 100,
+      "max": 400,
+      "step": 50,
+      "default": 200
+    },
+    {
+      "type": "text",
+      "id": "lq_btn_text",
+      "label": "Button Text",
+      "default": "Learn More"
+    },
+    {
+      "type": "url",
+      "id": "lq_btn_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "label": "Padding Top (Desktop) px",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "label": "Padding Bottom (Desktop) px",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding Top (Mobile) px",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding Bottom (Mobile) px",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Blocks Settings"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature_block",
+      "name": "Feature Block",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "block_img",
+          "label": "Block Image"
+        },
+        {
+          "type": "text",
+          "id": "block_headline",
+          "label": "Block Headline",
+          "default": "Feature Title"
+        },
+        {
+          "type": "richtext",
+          "id": "block_text",
+          "label": "Block Text",
+          "default": "<p>Feature description goes here.</p>"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "LQ testimonial blocks",
+      "blocks": [
+        { "type": "feature_block" },
+        { "type": "feature_block" },
+        { "type": "feature_block" },
+        { "type": "feature_block" }
+      ]
+    }
+  ]
+}
+{% endschema %}
+
+<div class="liquifyplus"
+     style="background: {{ section.settings.section_bg }}; 
+            max-width: {{ section.settings.section_width }}%;
+            padding-top: {{ section.settings.padding_top_desktop }}px; 
+            padding-bottom: {{ section.settings.padding_bottom_desktop }}px;">
+  
+  <h3>{{ section.settings.subheading }}</h3>
+  <h2>{{ section.settings.headline }}</h2>
+
+  <div class="liquifyplus__inner">
+
+    <div class="image-lq">
+      {% if section.settings.main_image_lq != blank %}
+        <img src="{{ section.settings.main_image_lq | img_url: '800x' }}" 
+             alt="Main Image"
+             class="main-image" width="100" height="100">
+      {% endif %}
+      <a href="{{ section.settings.lq_btn_link }}" class="lq_btn">{{ section.settings.lq_btn_text }}</a>
+    </div>
+    
+    <!-- Blocks Container -->
+    <div class="liquifyplus__blocks">
+      {% for block in section.blocks %}
+        <div class="block1">
+          {% if block.settings.block_img != blank %}
+            <img src="{{ block.settings.block_img | img_url: '300x' }}" alt="Feature Image">
+          {% endif %}
+          <h3>{{ block.settings.block_headline }} <img src="https://cdn.shopify.com/s/files/1/0520/3718/9829/files/checked_1_1_1.svg?v=1740678314" alt="check icon" width="100" height="100" class="lq_check"></h3>
+          <div class="lq_box_para">{{ block.settings.block_text }}</div>
+          <img src="https://cdn.shopify.com/s/files/1/0520/3718/9829/files/trust_badge.svg?v=1740581515" alt="check icon" width="100" height="100" class="lq_customer" >
+        </div>
+      {% endfor %}
+    </div>
+
+  </div>
+</div>
+
+<style>
+
+  .lq_box_para p {
+    color: #555;
+    font-size: 14px;
+}
+
+  img.lq_check {
+    width: 15px;
+    margin-bottom: 0!important;
+}
+
+.liquifyplus{
+    max-width: 1200px!important;
+    width: 100%;
+}
+
+  img.main-image {
+    width: {{ section.settings.image_height_desktop_lq}}px;
+    height: auto;
+}
+
+
+  .lq_btn{
+    display: inline-block;
+    margin-top: 10px;
+    padding: 10px 20px;
+    background: #552A45;
+    color: white;
+    text-decoration: none;
+    text-transform: uppercase;
+    border-radius: 100px;
+    font-weight:800;
+    font-size:18px;
+    width: fit-content;
+  }
+
+
+
+  .liquifyplus {
+    text-align: center;
+    margin: 0 auto;
+  }
+
+  .liquifyplus__inner {
+    justify-content: center;
+    display: flex;
+    gap: 20px;
+    padding-top: 20px;
+  }
+
+  .liquifyplus h3 {
+    color: #474747;
+    margin: 8px 0;
+}
+  
+  
+  .liquifyplus h2{
+    font-family: "Playfair Display", serif;
+  font-weight: 500;
+  text-transform: capitalize;
+  font-size:38px;
+  margin: 10px 0;
+  }
+
+  /* Blocks Styling */
+  .liquifyplus__blocks {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    align-items: stretch;
+    box-sizing: content-box;
+  }
+
+  .block1 {
+   background: white;
+    padding: 20px;
+    border-radius: 20.78px;
+    border: 1px solid #E6E6E6;
+    text-align: left;
+    height: 200px;
+    
+  }
+
+  .block1 img {
+    max-width: 70%;
+    height: auto;
+  }
+
+  .image-lq {
+    display: flex;
+    flex-direction: column;
+}
+
+  @media (max-width: 768px) {
+
+    .block1 {
+       height: 170px;
+       
+     }
+
+    .lq_box_para p{
+    font-size:16px}
+
+    .liquifyplus__inner{
+      padding:20px;
+    }
+
+    img.main-image {
+      width: auto;
+      height: auto;
+  }
+
+    .lq_btn{
+      font-size:14px;
+      width: auto;
+    }
+
+    .liquifyplus h2{
+    font-size:28px;
+    margin: 10px  0 15px 0;
+    }
+
+    .liquifyplus {
+      padding-top: {{ section.settings.padding_top_mobile }}px!important;
+      padding-bottom: {{ section.settings.padding_bottom_mobile }}px!important;
+      width: 100%;
+    }
+
+    .liquifyplus__inner {
+      flex-direction: column;
+    }
+
+    .liquifyplus__blocks {
+      grid-template-columns: 1fr;
+    }
+
+    .block1 {
+      border-radius: 12px;
+    }
+  }
+</style>
+

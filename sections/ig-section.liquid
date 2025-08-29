@@ -1,0 +1,159 @@
+{% schema %}
+{
+  "name": "LQ Instagram Follow",
+  "tag": "section",
+   "limit": 2,
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading Text",
+    },
+    {
+      "type": "image_picker",
+      "id": "desktop_image",
+      "label": "Desktop Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image",
+      "label": "Mobile Image"
+    },
+    {
+      "type": "url",
+      "id": "image_link",
+      "label": "Image Link"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "label": "Padding Top (Desktop)",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 40,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "label": "Padding Bottom (Desktop)",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 40,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding Top (Mobile)",
+      "min": 0,
+      "max": 50,
+      "step": 5,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding Bottom (Mobile)",
+      "min": 0,
+      "max": 50,
+      "step": 5,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "Text Alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "center"
+    }
+  ],
+  "presets": [
+    {
+      "name": "LQ Instagram Follow"
+    }
+  ]
+}
+{% endschema %}
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+
+  .custom-section {
+    text-align: {{ section.settings.text_alignment }};
+  }
+  .custom-section__content {
+    padding-top: {{ section.settings.padding_top_desktop }}px;
+    padding-bottom: {{ section.settings.padding_bottom_desktop }}px;
+  }
+  
+  .custom-section__image img {
+    width: 100%;
+    height: auto;
+    display: none; /* Hide both by default */
+  }
+
+  .desktop-image {
+    display: block!important;
+  }
+
+  .mobile-image {
+    display: none;
+  }
+
+  h2.lq-ig-head{
+  font-family: "Playfair Display", serif;
+  font-weight: 500;
+font-size:32px}
+
+  /* Show mobile image & hide desktop image on smaller screens */
+  @media (max-width: 768px) {
+    h2.lq-ig-head{
+    font-size:28px}
+
+    .custom-section__content {
+      padding-top: {{ section.settings.padding_top_mobile }}px;
+      padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+    }
+    
+    .desktop-image {
+      display: none !important;
+    }
+    
+    .mobile-image {
+      display: block !important;
+    }
+  }
+</style>
+
+<section class="custom-section">
+  <div class="custom-section__content">
+    {% if section.settings.heading != blank %}
+      <h2 class="lq-ig-head">{{ section.settings.heading }}</h2>
+    {% endif %}
+
+    {% if section.settings.desktop_image != blank or section.settings.mobile_image != blank %}
+      <div class="custom-section__image">
+        <a href="{{ section.settings.image_link }}" {% if section.settings.image_link == blank %}style="pointer-events: none;"{% endif %}>
+          <!-- Desktop Image -->
+          {% if section.settings.desktop_image != blank %}
+            <img class="desktop-image" src="{{ section.settings.desktop_image | img_url: 'master' }}" alt="Desktop Image">
+          {% endif %}
+          <!-- Mobile Image -->
+          {% if section.settings.mobile_image != blank %}
+            <img class="mobile-image" src="{{ section.settings.mobile_image | img_url: 'master' }}" alt="Mobile Image">
+          {% endif %}
+        </a>
+      </div>
+    {% endif %}
+  </div>
+</section>

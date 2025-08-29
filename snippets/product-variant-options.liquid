@@ -1,0 +1,274 @@
+{% comment %}
+ Renders product variant options
+
+
+ Accepts:
+ - product: {Object} product object.
+ - option: {Object} current product_option object.
+ - block: {Object} block object.
+
+
+
+
+ Usage:
+ {% render 'product-variant-options',
+   product: product,
+   option: option,
+   block: block
+ %}
+{% endcomment %}
+{%- liquid
+  assign variants_available_arr = product.variants | map: 'available'
+  assign variants_option1_arr = product.variants | map: 'option1'
+  assign variants_option2_arr = product.variants | map: 'option2'
+  assign variants_option3_arr = product.variants | map: 'option3'
+ 
+ 
+  assign product_form_id = 'product-form-' | append: section.id
+ -%}
+ 
+  {%- liquid
+    assign option_disabled = true
+ 
+ 
+    for option1_name in variants_option1_arr
+      case option.position
+        when 1
+          if variants_option1_arr[forloop.index0] == value and variants_available_arr[forloop.index0]
+            assign option_disabled = false
+          endif
+        when 2
+          if option1_name == product.selected_or_first_available_variant.option1 and variants_option2_arr[forloop.index0] == value and variants_available_arr[forloop.index0]
+            assign option_disabled = false
+          endif
+        when 3
+          if option1_name == product.selected_or_first_available_variant.option1 and variants_option2_arr[forloop.index0] == product.selected_or_first_available_variant.option2 and variants_option3_arr[forloop.index0] == value and variants_available_arr[forloop.index0]
+            assign option_disabled = false
+          endif
+      endcase
+    endfor
+  -%}
+ 
+  <div class="variant-options-grid">
+ {%- for value in option.values -%}
+  {%- if block.settings.picker_type == 'button' -%}
+    {%- capture option_field -%}option{{ option.position }}{%- endcapture -%}
+    
+        {%- assign current_variant = product.variants | where: option_field, value | first -%}
+        {%- if current_variant -%}
+          <div class="variant-option">
+            <input
+              type="radio"
+              id="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}"
+              name="{{ option.name }}"
+              value="{{ value | escape }}"
+              form="{{ product_form_id }}"
+              {% if option.selected_value == value %} checked {% endif %}
+              {% unless current_variant.available %} class="disabled" {% endunless %}
+            >
+            <label for="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}" style="display: flex; align-items: center; gap: 10px; height:100%;">
+              <div class="variant-info">
+                {%- if current_variant.image -%}
+                  <img src="{{ current_variant.image | image_url: width: 100 }}" alt="{{ current_variant.title }}" style="width: 60px; height: auto; margin-bottom: 10px; border-radius: 4px;">
+                {%- endif -%}
+                <div class="lq_pack">
+                  <strong><span class="pack_title">{{ value }}</span></strong>  {% comment %}- {{ current_variant.price | money }} {% endcomment %}
+                  {%- assign unit_count = value | remove: "Box of " | remove: "box of " | plus: 0 -%}
+                  {%- assign unit_price = current_variant.price | divided_by: unit_count -%}
+                  {%- if unit_count > 0 -%}
+                    <br><small><span class="cost-highlight">{{ unit_price | money }}</span> Per Application</small>
+                  {%- endif -%}
+                  {%- if current_variant.compare_at_price > current_variant.price -%}
+                    {%- assign compare_at_price = current_variant.compare_at_price | default: current_variant.price -%}
+                    {%- assign discount = compare_at_price | minus: current_variant.price | times: 100 | divided_by: compare_at_price -%}
+
+                    <br>
+                    <span class="discount-container">
+                      <span class="discount-text">{{ discount | round }}% Off</span> 
+                      <span class="divider"> | </span> 
+                      <s class="compare-price">{{ current_variant.compare_at_price | money }}</s>
+                    </span>
+
+                    {% comment %} <br><span class="discount-text">{{ discount | round }}% Off</span> |  <s class="compare-price">{{ current_variant.compare_at_price | money }}</s> {% endcomment %}
+
+
+                  {%- endif -%}
+                  {%- if value contains 'Box of 10' -%}
+                    <div class="most-popular-container">
+                      <span class="most-popular-lq">Most Popular</span>
+                    </div>
+                  {%- endif -%}
+                </div>
+              </div>
+            </label>
+          </div>
+        {%- endif -%}
+   
+  {%- endif -%}
+  
+    
+
+
+
+   {%- if block.settings.picker_type == 'dropdown' -%}
+    {%- assign variant_index = forloop.index0 -%}
+    {%- assign variant = product.variants[variant_index] -%}
+    {%- assign compare_at_price = variant.compare_at_price | default: variant.price -%}
+    {%- assign discount = compare_at_price | minus: variant.price | times: 100 | divided_by: compare_at_price -%}
+   
+    <!-- Extract unit count from variant title -->
+    {%- assign unit_count = value | remove: "Box of " | remove: "box of " | plus: 0 -%}
+    {%- assign unit_price = variant.price | divided_by: unit_count -%}
+     <option value="{{ value | escape }}" {% if option.selected_value == value %} selected="selected" {% endif %}>
+      {{ value }} - {{ variant.price | money }}
+       {%- if variant.compare_at_price > variant.price -%}
+        (was <s>{{ variant.compare_at_price | money }}</s>, Save {{ discount | round }}%)
+      {%- endif -%}
+       - Per Unit: {{ unit_price | money }}
+
+
+       {%- if value contains 'Box of 10' -%}
+        Most Popular
+      {%- endif -%}
+
+
+    </option>
+  {%- endif -%}
+
+
+  {%- endfor -%}
+    </div>
+ 
+ <style>
+
+  .most-popular-container {
+    margin-top: 8px;
+    text-align: center; 
+    margin-bottom: -25px !important;
+  }
+  
+  .most-popular-lq {
+    background: #1b1b1d;
+    color: #fff;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 800;
+    font-size: 12px;
+    display: inline-block;
+  }
+
+
+.discount-container {
+  display: flex;
+  align-items: center;
+  gap: 4px; /* Adjust spacing between elements */
+  font-size: 14px;
+  font-weight: bold;
+}
+
+
+
+.divider {
+  color: #333; /* Divider color */
+  font-weight: normal;
+}
+
+
+
+
+
+
+  .discount-text, .compare-price {
+    font-size: 14px;
+    color: #555;
+  }
+
+  .variant-option label {
+    padding: 8px 5px !important; 
+  }
+
+  .cost-highlight {
+    font-size: 16px;
+    font-weight: bold;
+    color: #333; 
+  }
+  
+
+  .lq_pack > * {
+    display: block;
+  }
+  .lq_pack > *:last-child {
+    margin-bottom: 0;
+  }
+
+  .lq_pack small {
+    font-size: 10px;
+    color: #555;
+  }
+
+
+
+
+
+  .form__label-variant_picker {
+    font-size: 18px;
+    letter-spacing: normal;
+    font-weight:800;
+}
+
+
+  span.pack_title {
+    font-size: 20px;
+    letter-spacing: normal;
+    font-family: 'DM Sans';
+    font-weight: 800;
+}
+
+  .product-form__input input[type=radio]+label{
+  border-radius:7px;
+border: 1px solid #EBEBEB;
+background-color: #fff;
+}
+
+.product-form__input input[type=radio]:checked+label {
+  border-color: #9F152D;
+  box-shadow: 0 0 0 1px #9F152D;
+}
+
+
+
+.variant-options-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px; /* Adjust spacing as needed */
+}
+
+.variant-option {
+  /* Optional: add padding, border, or any additional styling you need for each variant item */
+}
+
+@media (max-width:768px){
+  span.pack_title {
+    font-size:16px;
+}
+.cost-highlight {
+  font-size: 14px;
+}
+
+.variant-options-grid {
+  gap: 3px;
+}
+
+.most-popular-lq {
+  font-size: 10px;
+}
+
+
+}
+
+
+ </style>
+ 
+
+  

@@ -1,0 +1,61 @@
+<style>
+  .gm-feature-{{ block.id }} {
+    display: grid;
+    grid-template-columns: 50% 50%;
+    gap: 12px;
+    margin-bottom:15px;
+  }
+  .gm-feature-{{ block.id }} {
+        font-size: {{block.settings.text_size}}px;
+    }
+  .gm-feature-{{ block.id }} p {
+        margin: 0px;
+    }
+    .gmHgPnt {
+      /* width: 50%; */
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .gmHgPnt img {
+      width: 36px;
+    }
+    .gmHgPnt ul {
+        list-style-type: none;
+        padding-left: 0;
+        display: grid;
+        grid-template-columns: 50% 50%;
+    }
+    .gmHgPnt li{
+        position:relative;
+        margin: 5px 0;
+    }
+    /* .gmHgPnt li::before{
+        content:url(https://cdn.shopify.com/s/files/1/0707/9356/0288/files/badge-check.svg?v=1722848230);
+        margin-right:6px;
+        display:inline-block;
+        vertical-align: text-top;
+    } */
+
+      @media (max-width: 767px) {
+      /* .gm-feature-{{ block.id }} {
+        font-size: 15px;
+        margin-bottom:-1px;
+      } */
+      .gmHgPnt{
+        font-size:14px;
+        font-weight:400;
+      }
+    }
+</style>
+<div class="gmfeature gm-feature-{{ block.id }}" {{ block.shopify_attributes }}>
+  {% for icnDtl in product.metafields.custom.product_details_controller.value.highlight_points.value limit: 6 %}
+    {% if icnDtl.title %}
+      <div class="gmHgPnt">
+        <div><img src="{{ icnDtl.icon | image_url: width: 40 }}" alt="{{icnDtl.icon.alt}}" width="" height=""></div>
+        <div>{{ icnDtl.title }}</div>
+      </div>
+    {% endif %}
+  {% endfor %}
+</div>

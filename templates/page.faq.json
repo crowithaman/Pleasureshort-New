@@ -1,0 +1,152 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "b11d4998-a007-4a26-990e-fba6ade13b76": {
+      "type": "rich-text",
+      "blocks": {
+        "6796aae3-0b94-4c0d-a460-ab06d9a3a33e": {
+          "type": "heading",
+          "settings": {
+            "heading": "<strong>FAQs</strong>",
+            "heading_size": "h0"
+          }
+        },
+        "eb505d90-0714-42cf-b794-4012d27e6860": {
+          "type": "text",
+          "settings": {
+            "text": "<p>We’ve Got the Answers You Need!</p>"
+          }
+        }
+      },
+      "block_order": [
+        "6796aae3-0b94-4c0d-a460-ab06d9a3a33e",
+        "eb505d90-0714-42cf-b794-4012d27e6860"
+      ],
+      "custom_css": [
+        "h2 {font-family: \"Playfair Display\"; font-weight: 500;}"
+      ],
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "scheme-52650f17-4d3d-4be4-aa3c-4ef82f95ed07",
+        "full_width": true,
+        "padding_top": 40,
+        "padding_bottom": 0,
+        "padding_top_mb": 36,
+        "padding_bottom_mb": 36
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 0
+      }
+    },
+    "e2bbbb33-f73b-42c0-8af6-4a9ef8073348": {
+      "type": "collapsible-content",
+      "blocks": {
+        "collapsible_row_PHVJ3g": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Is your packaging discreet?",
+            "icon": "none",
+            "row_content": "<p>Absolutely. Your privacy is our top priority. All orders are shipped in plain, unbranded packaging with no indication of the contents. The sender name on the label will also be generic and not mention our brand name.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_9FTrgf": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How long will it take to receive my order?",
+            "icon": "none",
+            "row_content": "<p>Orders are typically processed within 1-2 business days. Standard shipping takes an additional 3-5 business days. You will receive a tracking number via email as soon as your order ships.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_GMaUEj": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Are your products body-safe?",
+            "icon": "none",
+            "row_content": "<p>Yes. All of our products are made from high-quality, body-safe materials like medical-grade silicone and are free from harmful chemicals like parabens and phthalates.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_gGgWpr": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Are your lubricants compatible with toys and condoms?",
+            "icon": "none",
+            "row_content": "<p>Our water-based lubricants are safe to use with all toys, including silicone, and are compatible with latex condoms. Please check individual product descriptions for specific details.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_agxTTe": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How should I clean and store my products?",
+            "icon": "none",
+            "row_content": "<p>We recommend cleaning toys before and after each use with warm water and a gentle, unscented soap or a dedicated toy cleaner. Store them in a cool, dry place away from direct sunlight.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_byhLhq": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How long will it take to receive my order?",
+            "icon": "none",
+            "row_content": "<p>Orders are typically processed within 1-2 business days. Standard shipping takes an additional 3-5 business days. You will receive a tracking number via email as soon as your order ships.</p>",
+            "page": ""
+          }
+        },
+        "9b68b2dd-0b07-47d1-8279-cff3f916081a": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What is your return policy?",
+            "icon": "none",
+            "row_content": "<p>Due to the personal nature of our products, we are unable to accept returns or exchanges for hygiene reasons. However, if your product arrives damaged or defective, please contact us within 7 days of delivery so we can make it right.</p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "collapsible_row_PHVJ3g",
+        "collapsible_row_9FTrgf",
+        "collapsible_row_GMaUEj",
+        "collapsible_row_gGgWpr",
+        "collapsible_row_agxTTe",
+        "collapsible_row_byhLhq",
+        "9b68b2dd-0b07-47d1-8279-cff3f916081a"
+      ],
+      "settings": {
+        "caption": "",
+        "heading": "",
+        "heading_size": "h1",
+        "heading_alignment": "left",
+        "layout": "row",
+        "color_scheme": "scheme-52650f17-4d3d-4be4-aa3c-4ef82f95ed07",
+        "container_color_scheme": "background-2",
+        "open_first_collapsible_row": false,
+        "image_ratio": "adapt",
+        "desktop_layout": "image_second",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    }
+  },
+  "order": [
+    "b11d4998-a007-4a26-990e-fba6ade13b76",
+    "main",
+    "e2bbbb33-f73b-42c0-8af6-4a9ef8073348"
+  ]
+}

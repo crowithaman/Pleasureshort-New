@@ -1,0 +1,22 @@
+
+  {%- if block.settings.content != blank -%}
+    <div class="product__text-div rte" {{ block.shopify_attributes }}>
+      {{ block.settings.content }}
+    </div>
+  {%- endif -%}
+
+  <style>
+
+.product__text-div.rte p {
+    font-size: 16px!important;
+    color: #555!important;
+    font-family: "DM Sans", sans-serif!important;
+}
+
+
+@media (max-width:768px){
+    .product__text-div.rte p {
+    font-size: 14px!important;
+}
+}
+    </style>

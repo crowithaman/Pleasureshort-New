@@ -1,0 +1,187 @@
+{% schema %}
+{
+  "name": "LQ Compare Image Section",
+  "tag": "section",
+   "limit": 2,
+  "class": "section",
+ "settings": [
+    {
+      "type": "header",
+      "content": "General Settings"
+    },
+    {
+      "type": "text",
+      "id": "section_headline",
+      "label": "Headline",
+      "default": "Compare Our Features"
+    },
+    {
+      "type": "range",
+      "id": "section_width",
+      "label": "Section Width (Desktop) %",
+      "min": 50,
+      "max": 100,
+      "step": 5,
+      "default": 90
+    },
+    {
+      "type": "color",
+      "id": "section_bg",
+      "label": "Section Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "label": "Padding Top (Desktop) px",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "label": "Padding Bottom (Desktop) px",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding Top (Mobile) px",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding Bottom (Mobile) px",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Image Settings"
+    },
+    {
+      "type": "image_picker",
+      "id": "desktop_image",
+      "label": "Upload Image (Desktop)"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image",
+      "label": "Upload Image (Mobile - Scrollable)"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Scrollable Image Section",
+      "category": "Custom Sections"
+    }
+  ]
+}
+{% endschema %}
+
+<div class="liquifyplus-scrollable-image" 
+  style="background: {{ section.settings.section_bg }}; 
+         max-width: {{ section.settings.section_width }}%;
+         padding-top: {{ section.settings.padding_top_desktop }}px; 
+         padding-bottom: {{ section.settings.padding_bottom_desktop }}px;">
+
+<h2 class="liquifyplus-scrollable-image__headline">{{ section.settings.section_headline }}</h2>
+
+<!-- Desktop Image (Only Visible on Desktop) -->
+<div class="liquifyplus-scrollable-image__desktop">
+ {% if section.settings.desktop_image != blank %}
+   <img src="{{ section.settings.desktop_image | img_url: '1200x' }}" alt="Desktop Image">
+ {% else %}
+   <div class="liquifyplus-placeholder">Upload a desktop image</div>
+ {% endif %}
+</div>
+
+<!-- Mobile Image (Only Visible on Mobile) -->
+<div class="liquifyplus-scrollable-image__mobile">
+ {% if section.settings.mobile_image != blank %}
+   <div class="liquifyplus-scrollable-image__wrapper">
+     <img src="{{ section.settings.mobile_image | img_url: '2000x' }}" alt="Mobile Scrollable Image">
+   </div>
+ {% else %}
+   <div class="liquifyplus-placeholder">Upload a mobile image</div>
+ {% endif %}
+</div>
+
+</div>
+
+<style>
+.liquifyplus-scrollable-image {
+ text-align: center;
+ margin: 0 auto;
+}
+
+.liquifyplus-scrollable-image__headline {
+ font-size: 38px;
+ font-weight: 500;
+ margin-bottom: 20px;
+ font-family: "Playfair Display", serif;
+}
+
+/* Desktop Image (Hidden on Mobile) */
+.liquifyplus-scrollable-image__desktop {
+ display: block;
+ text-align: center;
+}
+
+.liquifyplus-scrollable-image__desktop img {
+ max-width: 100%;
+ height: auto;
+}
+
+/* Mobile Image (Hidden on Desktop) */
+.liquifyplus-scrollable-image__mobile {
+ display: none;
+ overflow-x: auto;
+ white-space: nowrap;
+ -webkit-overflow-scrolling: touch;
+ scroll-behavior: smooth;
+ padding: 0 8px;
+}
+
+.liquifyplus-scrollable-image__wrapper {
+ display: flex;
+ justify-content: flex-start;
+}
+
+.liquifyplus-scrollable-image__mobile img {
+ width: auto;
+ max-width: none;
+ height: auto;
+}
+
+/* Show Correct Image Based on Screen Size */
+@media (max-width: 768px) {
+  .liquifyplus-scrollable-image__headline {
+    font-size: 28px;
+  }
+ .liquifyplus-scrollable-image {
+   padding-top: {{ section.settings.padding_top_mobile }}px;
+   padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+   width: 100%;
+ }
+
+ .liquifyplus-scrollable-image__desktop {
+   display: none; /* Hide desktop image */
+ }
+
+ .liquifyplus-scrollable-image__mobile {
+   display: block; /* Show mobile image */
+ }
+}
+</style>

@@ -1,0 +1,84 @@
+<div class="accordion1">
+  <div class="accordion-header" onclick="toggleAccordion(this)">
+    <img src="https://cdn.shopify.com/s/files/1/0520/3718/9829/files/logo-symbol_1.svg?v=1740744936" class="lq_subicon" alt="Icon" width="100" height="100">
+    <span>{{ block.settings.icon_accordion_lq_hd }}</span>
+    {% comment %} <span class="accordion-toggle">+</span> {% endcomment %}
+  </div>
+  <div class="accordion-content">
+    <p>{{ block.settings.icon_accordion_lq_text }}</p>
+  </div>
+</div>
+
+<script>
+  function toggleAccordion(element) {
+    let accordion = element.parentElement;
+    let content = accordion.querySelector(".accordion-content");
+    let icon = element.querySelector(".accordion-toggle");
+
+    if (accordion.classList.contains("open")) {
+      content.style.display = "none";
+      accordion.classList.remove("open");
+      icon.innerText = "+";
+    } else {
+      content.style.display = "block";
+      accordion.classList.add("open");
+      icon.innerText = "-";
+    }
+  }
+</script>
+
+
+<style>
+
+  img.lq_subicon {
+    width:25px;
+    height:auto;
+    margin-right:5px
+
+  }
+
+  .accordion1 {
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    overflow: hidden;
+    max-width: 500px;
+  }
+
+  .accordion-header {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px;
+    font-weight: bold;
+    background: #f8f8f8;
+    transition: background 0.3s ease-in-out;
+    font-size:15px;
+    text-decoration:underline;
+  }
+
+  .accordion-header:hover {
+    background: #ececec;
+  }
+
+  .accordion-header .icon {
+    width: 20px;
+    height: 20px;
+    margin-right: 12px;
+  }
+
+  .accordion-header span {
+    flex-grow: 1;
+  }
+
+  .accordion-content {
+    display: none;
+    padding: 12px;
+    border-top: 1px solid #ddd;
+    background: #fff;
+  }
+
+  .accordion.open .accordion-content {
+    display: block;
+  }
+</style>

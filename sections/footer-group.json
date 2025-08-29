@@ -1,0 +1,300 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "t:sections.footer.name",
+  "type": "footer",
+  "sections": {
+    "ig_section_qVDzj6": {
+      "type": "ig-section",
+      "disabled": true,
+      "settings": {
+        "heading": "Follow Us @pleasureshotza",
+        "desktop_image": "shopify://shop_images/Desktop_Banner.jpg",
+        "mobile_image": "shopify://shop_images/mobile_ig_banner.jpg",
+        "image_link": "https://www.instagram.com/pleasureshotza",
+        "padding_top_desktop": 15,
+        "padding_bottom_desktop": 40,
+        "padding_top_mobile": 20,
+        "padding_bottom_mobile": 30,
+        "text_alignment": "center"
+      }
+    },
+    "back_to_top_Ca7nbV": {
+      "type": "back-to-top",
+      "disabled": true,
+      "settings": {
+        "hide_on_mobile": true,
+        "show_when_precent_of_page": 60,
+        "button_position": "right",
+        "button_bg_color": "#ffffff",
+        "button_border_color": "#dddddd",
+        "icon_color": "#552a45",
+        "button_diameter": 40,
+        "icon_size": 24,
+        "horizontal_padding": 20,
+        "vertical_padding": 100
+      }
+    },
+    "scroll_text_wbC33X": {
+      "type": "scroll-text",
+      "blocks": {
+        "image_zg4Q7p": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Ellipse_8.svg",
+            "image_width": 10,
+            "image_width_mobile": 10,
+            "image_mr": 50,
+            "image_mr_mobile": 40,
+            "image_radius": 0,
+            "image_border_thickness": 0,
+            "image_border_color": "#121212"
+          }
+        },
+        "text_KAXFmg": {
+          "type": "text",
+          "settings": {
+            "text": "Dedicated Support",
+            "url": "",
+            "icon": "none",
+            "outline_all": false,
+            "outline_text": "",
+            "text_color": "#000000",
+            "text_size": 16,
+            "text_size_mobile": 16,
+            "text_height": 130,
+            "text_mr": 50,
+            "text_mr_mobile": 30
+          }
+        },
+        "image_qzQRYy": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Ellipse_8.svg",
+            "image_width": 10,
+            "image_width_mobile": 10,
+            "image_mr": 50,
+            "image_mr_mobile": 40,
+            "image_radius": 0,
+            "image_border_thickness": 0,
+            "image_border_color": "#121212"
+          }
+        },
+        "text_qDT3MF": {
+          "type": "text",
+          "settings": {
+            "text": "Hassle-Free Return",
+            "url": "",
+            "icon": "none",
+            "outline_all": false,
+            "outline_text": "",
+            "text_color": "#000000",
+            "text_size": 16,
+            "text_size_mobile": 16,
+            "text_height": 130,
+            "text_mr": 50,
+            "text_mr_mobile": 30
+          }
+        },
+        "image_ywm9nH": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Ellipse_8.svg",
+            "image_width": 10,
+            "image_width_mobile": 10,
+            "image_mr": 50,
+            "image_mr_mobile": 40,
+            "image_radius": 0,
+            "image_border_thickness": 0,
+            "image_border_color": "#121212"
+          }
+        },
+        "text_Uhtrbw": {
+          "type": "text",
+          "settings": {
+            "text": "100% Secure Checkout",
+            "url": "",
+            "icon": "none",
+            "outline_all": false,
+            "outline_text": "",
+            "text_color": "#000000",
+            "text_size": 16,
+            "text_size_mobile": 16,
+            "text_height": 130,
+            "text_mr": 50,
+            "text_mr_mobile": 30
+          }
+        },
+        "image_Xi4bdr": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Ellipse_8.svg",
+            "image_width": 10,
+            "image_width_mobile": 10,
+            "image_mr": 50,
+            "image_mr_mobile": 40,
+            "image_radius": 0,
+            "image_border_thickness": 0,
+            "image_border_color": "#121212"
+          }
+        },
+        "text_3EHh7Y": {
+          "type": "text",
+          "settings": {
+            "text": "Discreet Packaging",
+            "url": "",
+            "icon": "none",
+            "outline_all": false,
+            "outline_text": "",
+            "text_color": "#000000",
+            "text_size": 16,
+            "text_size_mobile": 16,
+            "text_height": 130,
+            "text_mr": 50,
+            "text_mr_mobile": 30
+          }
+        },
+        "image_ic8BT6": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Ellipse_8.svg",
+            "image_width": 10,
+            "image_width_mobile": 10,
+            "image_mr": 50,
+            "image_mr_mobile": 40,
+            "image_radius": 0,
+            "image_border_thickness": 0,
+            "image_border_color": "#121212"
+          }
+        },
+        "text_gMnNzT": {
+          "type": "text",
+          "settings": {
+            "text": "Fast & Secure Shipping",
+            "url": "",
+            "icon": "none",
+            "outline_all": false,
+            "outline_text": "",
+            "text_color": "#000000",
+            "text_size": 16,
+            "text_size_mobile": 16,
+            "text_height": 130,
+            "text_mr": 50,
+            "text_mr_mobile": 30
+          }
+        }
+      },
+      "block_order": [
+        "image_zg4Q7p",
+        "text_KAXFmg",
+        "image_qzQRYy",
+        "text_qDT3MF",
+        "image_ywm9nH",
+        "text_Uhtrbw",
+        "image_Xi4bdr",
+        "text_3EHh7Y",
+        "image_ic8BT6",
+        "text_gMnNzT"
+      ],
+      "settings": {
+        "reverse_direction": false,
+        "pause_hover": true,
+        "lazy": true,
+        "scrolling_velocity": 50,
+        "scrolling_velocity_mobile": 54,
+        "background_color": "#ffffff",
+        "background_gradient": "",
+        "border_color": "#000000",
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "margin_horizontal": 0,
+        "margin_horizontal_mobile": 0,
+        "padding_top": 12,
+        "padding_bottom": 12,
+        "padding_horizontal": 0,
+        "padding_horizontal_mobile": 0,
+        "full_width": true,
+        "content_width": 120,
+        "border_thickness": 1,
+        "section_radius": 0
+      }
+    },
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "adb529f5-d357-4437-b802-e295826b2117": {
+          "type": "brand_information",
+          "settings": {
+            "show_social": true
+          }
+        },
+        "link_list_YkcPW4": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Company",
+            "menu": "company-gm"
+          }
+        },
+        "0dfe9e9f-d96e-442f-be6e-881afaba1771": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Policies",
+            "menu": "policies"
+          }
+        },
+        "newsletter_8WcLHa": {
+          "type": "newsletter",
+          "settings": {
+            "newsletter_heading": "Subscribe to our emails"
+          }
+        }
+      },
+      "block_order": [
+        "adb529f5-d357-4437-b802-e295826b2117",
+        "link_list_YkcPW4",
+        "0dfe9e9f-d96e-442f-be6e-881afaba1771",
+        "newsletter_8WcLHa"
+      ],
+      "settings": {
+        "color_scheme": "accent-1",
+        "show_collapse": true,
+        "show_border": false,
+        "show_body_font": "head",
+        "newsletter_enable": true,
+        "newsletter_heading": "Let's be friends with benefits",
+        "enable_follow_on_shop": false,
+        "show_social": false,
+        "enable_country_selector": false,
+        "enable_language_selector": false,
+        "payment_enable": true,
+        "original": "custom",
+        "payment_icon": "visa,master,apple_pay,google-pay,zapper,american-express",
+        "custom_icon_1_width": 34,
+        "custom_icon_2_width": 34,
+        "custom_icon_3_width": 34,
+        "hide_shopify": true,
+        "copyright": "",
+        "show_bottom_text": true,
+        "bottom_text": "* These statements have not been evaluated by the Food and Drug Administration. These products are not intended to diagnose, treat, cure or prevent any disease. Use only as directed. The information provided in this page is intended for your general knowledge and information purposes only and is not a substitute for a medical advice or treatment for specific medical conditions. Consult with your doctor or a medical professional and follow safety instructions before beginning an exercise program or using a Dietary Supplement if you are undergoing treatment or on medication or have a medical condition.",
+        "color_bottom_text": "#e2e2e2",
+        "show_policy": false,
+        "margin_top": 0,
+        "padding_top": 60,
+        "padding_bottom": 12
+      }
+    }
+  },
+  "order": [
+    "ig_section_qVDzj6",
+    "back_to_top_Ca7nbV",
+    "scroll_text_wbC33X",
+    "footer"
+  ]
+}
